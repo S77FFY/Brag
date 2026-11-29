@@ -4,14 +4,14 @@
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   No copying, redistribution or rehosting without permission.
   Card graphics carried over from the Noms project.
-  HO·Ben Stiff @ Room46.uk·0.5.0·2026-11-28·bg7d2f
+  HO·Ben Stiff @ Room46.uk·0.6.0·2026-11-28·c4a19e
 -->
-<html lang="en" data-build="HO·Ben Stiff @ Room46.uk·0.5.0·2026-11-28·bg7d2f">
+<html lang="en" data-build="HO·Ben Stiff @ Room46.uk·0.6.0·2026-11-28·c4a19e">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="app-repo" content="Brag">
-<meta name="app-version" content="0.5.0">
+<meta name="app-version" content="0.6.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#05070f">
@@ -153,20 +153,23 @@ button[disabled]{opacity:.32}
 .whose.you{color:var(--turn);text-shadow:0 0 16px rgba(242,201,110,.5)}
 .whose b{font-weight:400;color:var(--turn)}
 .whose.you{font-size:17px}
-.tablerow{position:absolute;left:0;right:0;display:flex;gap:4px;justify-content:center;
-  align-items:flex-end;z-index:6}
+.tablerow{position:absolute;left:0;right:0;display:flex;gap:9px;justify-content:center;
+  align-items:center;z-index:6}
 .tslot{position:relative;--rot:0deg;--dy:0px;
   transform:rotate(var(--rot)) translateY(var(--dy));
   transition:transform .22s cubic-bezier(.25,.9,.3,1)}
-.tablerow .tslot:nth-child(1){--rot:-10deg;--dy:10px;z-index:1}
-.tablerow .tslot:nth-child(2){--rot:0deg;--dy:-10px;z-index:3}
-.tablerow .tslot:nth-child(3){--rot:10deg;--dy:10px;z-index:2}
+/* straight across, the middle one face down */
+.tablerow .tslot:nth-child(1){--rot:0deg;--dy:0px;z-index:1}
+.tablerow .tslot:nth-child(2){--rot:0deg;--dy:0px;z-index:3}
+.tablerow .tslot:nth-child(3){--rot:0deg;--dy:0px;z-index:2}
 .tslot .card{--cw:var(--tw)}
 .tslot.pick .card{box-shadow:0 0 0 2px var(--turn),0 4px 12px rgba(0,0,0,.5);cursor:pointer}
 .tslot.gone{opacity:.25}
 .tablerow .tslot.chosen{--dy:-30px;z-index:4}
 .tslot.chosen .card{box-shadow:0 0 0 3px var(--gold),0 10px 22px rgba(0,0,0,.65)}
 .slot.given{opacity:.34}
+.slot.lotsel .card{box-shadow:0 0 0 2px var(--gold-hi),0 6px 18px rgba(0,0,0,.55)}
+.slot.bury .card{box-shadow:0 0 0 3px var(--turn),0 8px 20px rgba(0,0,0,.6)}
 .slot.given .card{box-shadow:0 0 0 2px var(--turn),0 6px 18px rgba(0,0,0,.55)}
 .pile{position:absolute;inset:0}
 .slot{
@@ -241,11 +244,24 @@ button[disabled]{opacity:.32}
 .opp.won .nm{color:var(--gold-hi)}
 .opp.won .hn{color:var(--gold-hi)}
 .opp.knocked .nm::after{content:" \2691";color:var(--turn)}
+.opp.me{border-color:rgba(242,201,110,.38);background:rgba(18,26,50,.6)}
+.opp.me .nm{color:var(--turn-hi)}
 
-.mypurse{position:absolute;left:14px;z-index:7;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
-.mypurse .lbl{font:400 9px/1 ui-monospace,Menlo,monospace;color:var(--bone-dim);letter-spacing:.1em}
-.potlbl{position:absolute;right:14px;z-index:7;text-align:right}
-.potlbl .v{font:400 17px/1 Georgia,serif;color:var(--gold-hi)}
+/* which hand this is, and how many times it has been round */
+.counter{font:400 10px/1 ui-monospace,Menlo,monospace;color:var(--bone-dim);
+  letter-spacing:.14em;text-align:center;margin-bottom:8px;opacity:.8}
+.counter b{color:var(--turn);font-weight:400}
+.counter:empty{display:none}
+.rwhen{font:400 10px/1 ui-monospace,Menlo,monospace;color:var(--bone-dim);
+  letter-spacing:.14em;opacity:.8}
+.rwhen b{color:var(--turn);font-weight:400}
+.rwhen:empty{display:none}
+
+.mypurse{position:absolute;left:0;right:0;z-index:7;pointer-events:none;
+  display:flex;flex-direction:column;gap:4px;align-items:center}
+.mypurse .lbl{font:400 8.5px/1 ui-monospace,Menlo,monospace;color:var(--bone-dim);letter-spacing:.14em}
+.potlbl{position:absolute;right:12px;top:17px;z-index:8;text-align:right;pointer-events:none}
+.potlbl .v{font:400 15px/1 Georgia,serif;color:var(--gold-hi)}
 .potlbl .lbl{font:400 9px/1 ui-monospace,Menlo,monospace;color:var(--bone-dim);letter-spacing:.1em}
 
 .recap{
@@ -256,7 +272,7 @@ button[disabled]{opacity:.32}
 .recap.on{display:flex}
 .rtitle{font:400 20px/1.2 Georgia,serif;color:var(--turn)}
 .rlist{display:flex;flex-direction:column;gap:11px;max-width:34ch;width:100%}
-.rrow{display:flex;align-items:center;gap:9px;justify-content:flex-start;
+.rrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-start;
   font:400 14.5px/1.35 Georgia,serif;color:var(--bone);text-align:left}
 .rrow .who{color:var(--gold-hi);white-space:nowrap}
 .rrow.mine .who{color:var(--turn)}
@@ -328,7 +344,8 @@ body.handview .stamp{display:none}
 
 <section id="hand" class="screen">
   <div class="topbar">
-    <div class="hcredit" id="hCredit">&copy; 2026 Ben Stiff @ Room46.uk &middot; v0.5.0</div>
+    <div class="hcredit" id="hCredit">&copy; 2026 Ben Stiff @ Room46.uk &middot; v0.6.0</div>
+    <div class="counter" id="counter"></div>
     <div class="opps" id="opps"></div>
     <div class="whose" id="whose">waiting for the deal</div>
     <div class="tablerow" id="tablerow"></div>
@@ -336,6 +353,7 @@ body.handview .stamp{display:none}
   <div class="potlbl" id="potlbl" style="display:none"><div class="v" id="potV"></div><div class="lbl">IN THE POT</div></div>
   <div class="mypurse" id="mypurse" style="display:none"><div class="lbl">YOURS</div><div class="purse" id="myCoins"></div></div>
   <div class="recap" id="recap">
+    <div class="rwhen" id="rwhen"></div>
     <div class="rtitle" id="rtitle">While you were away</div>
     <div class="rlist" id="rlist"></div>
     <button class="primary" id="rok">Got it</button>
@@ -347,13 +365,13 @@ body.handview .stamp{display:none}
   <div class="actions" id="actions"></div>
 </section>
 
-<div class="stamp" id="stamp">v0.5.0</div>
+<div class="stamp" id="stamp">v0.6.0</div>
 <div class="gatecredit" id="gateCredit">&copy; 2026 Ben Stiff @ Room46.uk</div>
 
 <script>
 "use strict";
-const VERSION="0.5.0";
-const BUILD="HO·Ben Stiff @ Room46.uk·0.5.0·2026-11-28·bg7d2f";
+const VERSION="0.6.0";
+const BUILD="HO·Ben Stiff @ Room46.uk·0.6.0·2026-11-28·c4a19e";
 const LOCK_HOST="";   // e.g. "s77ffy.github.io" — empty means no lock
 const HOME_URL ="";   // e.g. "https://s77ffy.github.io/Brag/"
 (function lock(){
@@ -423,16 +441,34 @@ function legal(G,seat){
   if((G.goes||0) < G.n) return {swap:true,knock:false};
   return {swap:true,knock:true};
 }
+// how many times it has been round the table in this hand
+function lapOf(goes,n){ return Math.floor((goes||0)/Math.max(n||1,1))+1; }
 function applyMove(G,seat,mv){
   const can=legal(G,seat);
   if(!can.swap&&!can.knock) return {ok:false,why:"not your go"};
-  const wantsSwap=mv.take!=null&&mv.drop!=null, wantsKnock=!!mv.knock;
+  const wantsLot=!!mv.all;
+  const wantsSwap=wantsLot||(mv.take!=null&&mv.drop!=null), wantsKnock=!!mv.knock;
   if(wantsKnock&&!can.knock) return {ok:false,why:"you cannot knock now"};
   if(G.knockRule==="next"&&wantsKnock&&wantsSwap) return {ok:false,why:"knock instead of swapping, not as well"};
   if(G.knockRule==="same"&&!wantsSwap) return {ok:false,why:"you must swap on your go"};
   if(G.knockRule==="next"&&!wantsSwap&&!wantsKnock) return {ok:false,why:"swap or knock"};
   if(G.knockedBy!==null&&!wantsSwap) return {ok:false,why:"you must swap on your last go"};
-  if(wantsSwap){
+  if(wantsLot){
+    // change the lot: your three go down as the new table and you pick the old
+    // three up. The one you turned over is the one that lies face down.
+    const d=mv.down;
+    if(d!==0&&d!==1&&d!==2) return {ok:false,why:"turn one of yours over first"};
+    const mine=G.hands[seat].slice(), was=G.table.slice();
+    const rest=[0,1,2].filter(i=>i!==d);
+    const openBefore=[0,1,2].filter(i=>G.faceUp[i]).map(i=>was[i]);
+    G.table=[mine[rest[0]], mine[d], mine[rest[1]]];
+    G.faceUp=[true,false,true];
+    G.hands[seat]=was;
+    const openAfter=[0,1,2].filter(i=>G.faceUp[i]).map(i=>G.table[i]);
+    // the whole table changed in front of everybody, so none of this is hidden
+    (G.log=G.log||[]).push({s:seat, k:null, all:true, o:true, t:null, g:null,
+                            t2:openBefore, g2:openAfter, kn:!!wantsKnock});
+  } else if(wantsSwap){
     // you never hold four: the card you take goes straight into the place of
     // the one you give up, so taking one and handing it back is not a move
     if(mv.take<0||mv.take>2||mv.drop<0||mv.drop>2) return {ok:false,why:"no such card"};
@@ -463,7 +499,8 @@ function recapFor(G, seat){
   for(let i=log.length-1;i>=0;i--) if(log[i].s===seat){ from=i+1; break; }
   return log.slice(from).map(e=>{
     const open = e.o || e.s===seat;
-    return { s:e.s, k:e.k, o:!!e.o, kn:!!e.kn, mine:e.s===seat,
+    return { s:e.s, k:e.k, o:!!e.o, kn:!!e.kn, mine:e.s===seat, all:!!e.all,
+             t2:e.t2||null, g2:e.g2||null,
              t: open ? e.t : null, g: open ? e.g : null };
   });
 }
@@ -525,7 +562,9 @@ function hashParams(){
 
 
 /* ===================== hand (a player's phone) ===================== */
-const P={ seat:0, name:"You", S:null, giving:null, pc:null, dc:null, net:"offline" };
+const P={ seat:0, name:"You", S:null, giving:null, pend:null, lot:null,
+           pc:null, dc:null, net:"offline" };
+function clearGo(){ P.giving=null; P.pend=null; P.lot=null; }
 let slots=[];
 
 function handBoot(cfg){
@@ -553,7 +592,9 @@ function sizeCards(){
   TW=Math.round(Math.min(Math.max(W*0.185,54), 92));
   document.documentElement.style.setProperty("--tw",TW+"px");
   const opps = document.querySelector("#opps");
-  const topUsed = 56 + (opps ? opps.offsetHeight : 0) + (TW*1.4) + 96;
+  const ctr  = document.querySelector("#counter");
+  const topUsed = 56 + (ctr ? ctr.offsetHeight+8 : 0)
+                     + (opps ? opps.offsetHeight : 0) + (TW*1.4) + 140;
   let cw=(W/2-EDGE-spread)/(0.5-PAD);
   cw=Math.min(cw, (Hh-topUsed)*0.78, W*0.80, 330);   // a big screen is not an excuse
   CW=Math.round(cw);
@@ -591,18 +632,24 @@ function drawHand(){
     $("#pile").innerHTML=""; slots=[]; hint.textContent=""; return;
   }
   const mine = S.turn===S.seat && !S.done;
+  const pend = P.pend;                       // a swap made but not yet let go of
+  const tableCards = pend ? pend.table : S.table;
   whose.className="whose"+(mine?" you":"");
   if(S.done){
     const w=(S.show&&S.show.winners)||[];
     whose.textContent = w.indexOf(S.seat)>=0 ? "You win it" : (w.length? S.names[w[0]]+" wins it" : "Show");
-  } else if(mine) whose.innerHTML = P.giving==null ? "<b>Your go</b> — flick one of yours away" : "<b>Your go</b> — now take one off the table";
-  else whose.innerHTML = "<b>"+esc(S.names[S.turn]||"–")+"</b> to go";
+  } else if(pend) whose.innerHTML = "<b>Knock?</b> \u2014 or let it go round again";
+  else if(mine && P.lot) whose.innerHTML = P.lot.down==null
+      ? "<b>Change the lot</b> \u2014 double tap the one to bury"
+      : "<b>Change the lot</b> \u2014 now flick them away";
+  else if(mine) whose.innerHTML = P.giving==null ? "<b>Your go</b> \u2014 flick one of yours away" : "<b>Your go</b> \u2014 now take one off the table";
+  else whose.innerHTML = "<b>"+esc(S.names[S.turn]||"\u2013")+"</b> to go";
 
-  S.table.forEach((c,k)=>{
+  tableCards.forEach((c,k)=>{
     const t=el("div","tslot");
     const faceUp = S.faceUp[k]||S.done;
     t.appendChild(faceUp?faceEl(c):backEl());
-    if(mine && P.giving!=null && S.can && S.can.swap){
+    if(mine && !pend && !P.lot && P.giving!=null && S.can && S.can.swap){
       t.classList.add("pick");
       t.onclick=()=>takeCard(k);
     }
@@ -612,23 +659,36 @@ function drawHand(){
   if(S.done && S.show){
     const mineName=(S.show.names||[]).find(x=>x.i===S.seat);
     hint.textContent=mineName?("You had "+mineName.name):"";
-  } else if(mine && P.giving!=null) hint.textContent = P.knockWith
-      ? "Take one and you have knocked" : "Tap the one you want in its place";
+  } else if(pend) hint.textContent="That is your swap. Knock on it, or let it go round again.";
+  else if(mine && P.lot) hint.textContent = P.lot.down==null
+      ? "Double tap one of yours \u2014 that is the one going face down in the middle"
+      : "Flick any of them away and all three go down";
+  else if(mine && P.giving!=null) hint.textContent="Tap the one you want in its place";
   else if(mine) hint.textContent = S.knockedBy!==null ? "Last go before the show" : "";
   else hint.textContent = S.knockedBy!=null ? (S.names[S.knockedBy]+" knocked") : "";
   positionHint();
 
-  if(mine && S.can && S.can.knock){
-    if(S.knockRule==="next" && P.giving==null){
-      const k=el("button","knock"); k.textContent="Knock \u2014 I'm happy";
-      k.onclick=()=>{ send({t:"move",take:null,drop:null,knock:true}); P.giving=null; };
-      act.appendChild(k);
-    } else if(S.knockRule==="same"){
-      // swap and knock on the same go: arm it, then put a card back
-      const k=el("button","knock"+(P.knockWith?" armed":""));
-      k.textContent = P.knockWith ? "Knocking \u2713" : "Knock with this swap";
-      k.onclick=()=>{ P.knockWith=!P.knockWith; drawHand(); };
-      act.appendChild(k);
+  if(pend){
+    const k=el("button","knock armed"); k.id="doKnock"; k.textContent="Knock \u2014 I'm happy";
+    k.onclick=()=>sendPending(true);
+    const n=el("button"); n.id="noKnock"; n.textContent="That'll do";
+    n.onclick=()=>sendPending(false);
+    act.appendChild(k); act.appendChild(n);
+  } else if(mine && S.can && S.can.swap){
+    if(P.lot){
+      const c=el("button"); c.id="noLot"; c.textContent="Never mind";
+      c.onclick=()=>{ P.lot=null; drawHand(); };
+      act.appendChild(c);
+    } else if(P.giving==null){
+      const a=el("button"); a.id="doLot"; a.textContent="Change the lot";
+      a.onclick=()=>{ P.lot={down:null}; P.giving=null;
+                      slots.forEach(o=>{o.raised=false;o.dx=0;o.dy=0;}); drawHand(); };
+      act.appendChild(a);
+      if(S.can.knock && S.knockRule==="next"){
+        const k=el("button","knock"); k.id="doKnock"; k.textContent="Knock \u2014 I'm happy";
+        k.onclick=()=>{ clearGo(); send({t:"move",take:null,drop:null,knock:true}); };
+        act.appendChild(k);
+      }
     }
   }
   drawSlots();
@@ -638,23 +698,32 @@ function drawHand(){
 function positionHint(){
   const fanTop = innerHeight + SINKPX - CW*1.4;      // where the held cards begin
   const opps = document.querySelector("#opps");
+  const ctr  = document.querySelector("#counter");
   const whose = document.querySelector("#whose");
-  const barBottom = 26 + (opps ? opps.offsetHeight : 0) + (whose ? whose.offsetHeight : 0) + 18;
+  const barBottom = 26 + (ctr ? ctr.offsetHeight+8 : 0) + (opps ? opps.offsetHeight : 0)
+                       + (whose ? whose.offsetHeight : 0) + 18;
   const th = TW*1.4;
-  let top = barBottom + (fanTop - barBottom - th)/2 - 16;
-  top = Math.max(barBottom, Math.min(top, fanTop - th - 96));
-  $("#tablerow").style.top = Math.round(top)+"px";
-  $("#hint").style.top = Math.round(top + th + 14)+"px";
-  $("#actions").style.top = Math.round(top + th + 40)+"px";
+  let top = barBottom + (fanTop - barBottom - th)/2 - 36;
+  top = Math.max(barBottom, Math.min(top, fanTop - th - 140));
+  const row=$("#tablerow");
+  row.style.top = Math.round(top)+"px";
+  // the row hangs inside the padded top bar, so ask it where it actually landed
+  // rather than working from a number in another frame of reference
+  const r=row.getBoundingClientRect();
+  const rb = r.height ? r.bottom : (top+th);
+  const hint=$("#hint"), acts=$("#actions");
+  hint.style.top = Math.round(rb + 12)+"px";
+  acts.style.top = Math.round(rb + 12 + (hint.offsetHeight||0) + 10)+"px";
 }
 function cardsInHand(){
   const S=P.S; if(!S||!S.you) return [];
-  return S.you.slice();                       // never four — a swap is one move
+  // never four — a swap is one move. While a go is waiting on a knock it is
+  // the hand you would be holding, so that is what you see.
+  return (P.pend ? P.pend.you : S.you).slice();
 }
 function drawSlots(){
   const pile=$("#pile"); pile.innerHTML=""; slots=[];
-  const cards=cardsInHand(), S=P.S;
-  const faceUp = true;
+  const cards=cardsInHand();
   cards.forEach((c,i)=>{
     const s=el("div","slot");
     const f=el("div","flipper");
@@ -662,12 +731,15 @@ function drawSlots(){
     const front=el("div","face front"); front.appendChild(faceEl(c));
     f.appendChild(back); f.appendChild(front); s.appendChild(f);
     if(P.giving===i) s.classList.add("given");
+    if(P.lot) s.classList.add("lotsel");
+    if(P.lot && P.lot.down===i) s.classList.add("bury");
     pile.appendChild(s);
-    const rec={node:s,idx:i,dx:0,dy:0,raised:false};
+    const rec={node:s,idx:i,dx:0,dy:0,raised:false,lastTap:0};
     slots.push(rec); bindSlot(rec,c);
   });
   sizeCards();
-  slots.forEach(s=>{ s.node.classList.add("up"); place(s,false); });
+  // the one you buried shows its back, the way the table will see it
+  slots.forEach(s=>{ if(!(P.lot&&P.lot.down===s.idx)) s.node.classList.add("up"); place(s,false); });
   positionHint();
 }
 function place(s,anim){
@@ -686,21 +758,49 @@ function place(s,anim){
 }
 function layout(){ slots.forEach(s=>place(s,true)); positionHint(); if(SOLO.on) layoutSolo(); }
 function giveCard(i){                      // flick one of yours away, ready to replace
-  const S=P.S; if(!S||!S.can||!S.can.swap) return;
+  const S=P.S; if(!S||!S.can||!S.can.swap||P.pend||P.lot) return;
   P.giving = (P.giving===i) ? null : i;
   slots.forEach(s=>{s.raised=false;s.dx=0;s.dy=0;});
   drawHand();
 }
 function takeCard(k){                      // and take this one in its place
-  const S=P.S; if(!S||P.giving==null) return;
-  send({t:"move",take:k,drop:P.giving,knock:S.knockRule==="same"&&P.knockWith===true});
-  P.knockWith=false; P.giving=null;
+  const S=P.S; if(!S||P.giving==null||P.pend) return;
+  commit({take:k, drop:P.giving});
+}
+// what your hand and the table would look like if this go stood
+function preview(mv){
+  const S=P.S, you=S.you.slice(), table=S.table.slice();
+  if(mv.all){
+    const d=mv.down, rest=[0,1,2].filter(i=>i!==d);
+    return { you: table.slice(), table:[you[rest[0]], you[d], you[rest[1]]] };
+  }
+  const taken=table[mv.take];
+  table[mv.take]=you[mv.drop]; you[mv.drop]=taken;
+  return {you, table};
+}
+// Swap first, then decide. At a table you pick your card up, look at it, and
+// only then say you are happy \u2014 so the knock comes after the go, not before it.
+function commit(mv){
+  const S=P.S;
+  P.giving=null; P.lot=null;
   slots.forEach(s=>{s.raised=false;s.dx=0;s.dy=0;});
+  if(S && S.knockRule==="same" && S.can && S.can.knock){
+    P.pend=Object.assign({mv:mv}, preview(mv));
+    drawHand(); return;
+  }
+  send(Object.assign({t:"move"}, mv));
+}
+function sendPending(knock){
+  const p=P.pend; if(!p) return;
+  P.pend=null;
+  slots.forEach(s=>{s.raised=false;s.dx=0;s.dy=0;});
+  send(Object.assign({t:"move"}, p.mv, {knock:!!knock}));
 }
 function bindSlot(s,card){
   let id=null,x0=0,y0=0,moved=0,hist=[];
   s.node.addEventListener("pointerdown",e=>{
-    id=e.pointerId; s.node.setPointerCapture(id);
+    // capture can be refused outright; losing it must never deafen the card
+    id=e.pointerId; try{ s.node.setPointerCapture(id); }catch(err){}
     x0=e.clientX;y0=e.clientY;moved=0;hist=[{t:performance.now(),x:e.clientX,y:e.clientY}];
     s.node.style.transition="none";
   });
@@ -713,11 +813,33 @@ function bindSlot(s,card){
   });
   s.node.addEventListener("pointerup",e=>{
     if(e.pointerId!==id) return; id=null;
-    const now=performance.now(),old=hist[0],dt=Math.max(now-old.t,1);
+    const now=performance.now();
+    const old=hist[0]||{t:now,x:e.clientX,y:e.clientY};
+    const dt=Math.max(now-old.t,1);
     const vy=(e.clientY-old.y)/dt;
-    const myGo = P.S && P.S.can && P.S.can.swap;
+    const myGo = P.S && P.S.can && P.S.can.swap && !P.pend;
+    const flick = (vy<-0.55 || s.dy<-150);
+    if(myGo && P.lot){
+      // all three are up: double tap picks the one to bury, a flick sends them down
+      if(flick){
+        if(P.lot.down==null){
+          s.dx=0;s.dy=0;place(s,true);
+          $("#hint").textContent="Double tap one of yours first \u2014 that is the one going face down.";
+          return;
+        }
+        commit({all:true, down:P.lot.down}); return;
+      }
+      if(moved<12){
+        const t=performance.now();
+        if(s.lastTap && t-s.lastTap<420){
+          s.lastTap=0; P.lot.down=(P.lot.down===s.idx)?null:s.idx; drawHand(); return;
+        }
+        s.lastTap=t; s.dx=0;s.dy=0;place(s,true); return;
+      }
+      s.dx=0;s.dy=0;place(s,true); return;
+    }
     // a flick gives this card up; a tap just lifts it for a look
-    if(myGo && (vy<-0.55 || s.dy<-150)){ giveCard(s.idx); return; }
+    if(myGo && flick){ giveCard(s.idx); return; }
     if(moved<12){
       if(myGo && P.giving===s.idx){ giveCard(s.idx); return; }   // tap it back
       const r=!s.raised; slots.forEach(o=>{o.raised=false;o.dx=0;o.dy=0;});
@@ -740,6 +862,16 @@ function recapRow(e, names){
   const row=el("div","rrow"+(e.mine?" mine":""));
   const who=el("span","who"); who.textContent=(e.mine?"You":names[e.s]||("Seat "+e.s));
   row.appendChild(who);
+  if(e.all){
+    const a=el("span"); a.textContent="changed the lot \u2014 took"; row.appendChild(a);
+    (e.t2||[]).forEach(c=>row.appendChild(chipEl(c)));
+    const h=el("span","hid"); h.textContent="?"; row.appendChild(h);
+    const b=el("span"); b.textContent="and laid down"; row.appendChild(b);
+    (e.g2||[]).forEach(c=>row.appendChild(chipEl(c)));
+    const h2=el("span","hid"); h2.textContent="?"; row.appendChild(h2);
+    if(e.kn){ const k=el("span"); k.style.color="var(--turn)"; k.textContent="\u2014 and knocked"; row.appendChild(k); }
+    return row;
+  }
   if(e.k===null){
     const t=el("span"); t.textContent="knocked."; row.appendChild(t); return row;
   }
@@ -755,12 +887,14 @@ function recapRow(e, names){
 // Shown once, at the start of your go. No way back to it afterwards: who put
 // what where is the game.
 let RECAPDONE="";
-function showRecap(entries, names, key, after){
+function showRecap(entries, names, key, when, after){
   if(!entries || !entries.length || RECAPDONE===key){ if(after) after(); return false; }
   RECAPDONE=key;
   const list=$("#rlist"); list.innerHTML="";
   entries.forEach(e=>list.appendChild(recapRow(e,names)));
   $("#rtitle").textContent = entries.length===1 ? "One go while you were away" : "While you were away";
+  const w=$("#rwhen");
+  if(w) w.innerHTML = when ? ("HAND <b>"+when.r+"</b> \u00b7 ROUND <b>"+lapOf(when.g,when.n)+"</b>") : "";
   $("#recap").classList.add("on");
   $("#rok").onclick=()=>{ $("#recap").classList.remove("on"); if(after) after(); };
   return true;
@@ -792,7 +926,7 @@ function soloStart(coin, nCpu, rule, airdrop){
     const nm=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
     SOLO.players.push({name:nm, lives:3, cpu:true, tight:0.35+Math.random()*0.5});
   }
-  P.net="open"; P.giving=null; P.knockWith=false;
+  P.net="open"; clearGo();
   handBoot({seat:0,name:"You"});
   if(SOLO.airdrop) watchTable();
   soloDeal();
@@ -819,7 +953,7 @@ function watchTable(){
     if(!d || !d.stamp || d.stamp===SOLO.stamp) return;
     Object.assign(SOLO,{ranked:null,msg:"",busy:false},d);
     SOLO.sent=null;
-    P.giving=null; P.knockWith=false;
+    clearGo();
     if(SOLO.G && SOLO.G.done && !SOLO.msg) soloSettle(); else pushSolo();
   };
   addEventListener("storage",e=>{ if(e.key==="brag.table") pick(); });
@@ -842,7 +976,7 @@ function soloDeal(){
   const rot=(SOLO.round-1)%alive.length;            // the lead moves round each hand
   SOLO.order=alive.slice(rot).concat(alive.slice(0,rot));
   SOLO.G=newHand(SOLO.seed, SOLO.round, SOLO.order.length, SOLO.knockRule);
-  P.giving=null; P.knockWith=false;
+  clearGo();
   saveTable();
   pushSolo();
 }
@@ -869,14 +1003,15 @@ function pushSolo(){
   const G=SOLO.G, me=mySeat();
   if(G && !G.done && me>=0 && G.turn===me){
     showRecap(recapFor(G,me), SOLO.order.map(pi=>SOLO.players[pi].name),
-              "r"+SOLO.round+"-l"+(G.log||[]).length);
+              "r"+SOLO.round+"-l"+(G.log||[]).length,
+              {r:SOLO.round, g:G.goes, n:G.n});
   }
   soloThink();
 }
 function soloMove(seat, mv){
   if(!SOLO.G || SOLO.G.done) return;
   if(seat!==SOLO.G.turn) { pushSolo(); return; }
-  if(seat===mySeat()){ P.giving=null; P.knockWith=false; }
+  if(seat===mySeat()){ clearGo(); }
   const r=applyMove(SOLO.G, seat, mv);
   if(!r.ok){ pushSolo(); return; }
   saveTable();
@@ -940,7 +1075,20 @@ function cpuChoose(G, seat, me){
       if(!best||ev>best.score) best={score:ev, take:t, drop:d};
     }
   }
+  // changing the lot: your three down, the table's three up. Only worth it with
+  // nothing in your hand, and the one you cannot see is still only averaged.
+  const now=rankHand(hand);
+  if(ups.length===2 && now.cat===0 && (now.tie[0]||0)<10){
+    const u=ups.map(i=>G.table[i]);
+    let sum=0;
+    for(let i=0;i<pool.length;i++) sum+=handScore([u[0],u[1],pool[i]]);
+    const ev=(sum/pool.length)*wobble();
+    let d=0, top=-1;
+    for(let i=0;i<3;i++){ const v=hand[i]%13; if(v>top){top=v;d=i;} }   // bury your best
+    if(!best||ev>best.score) best={score:ev, all:true, down:d};
+  }
   if(!best) best={take:0, drop:0};
+  if(best.all) return {all:true, down:best.down, knock:false};
 
   const after=hand.slice(); after[best.drop]=G.table[best.take];
   const r=rankHand(after);
@@ -1014,20 +1162,23 @@ function drawSolo(){
   const mc=$("#myCoins"); mc.innerHTML="";
   for(let i=0;i<3;i++) mc.appendChild(coinEl(i>=me.lives));
 
+  setCounter(SOLO.round, G?G.goes:0, G?G.n:0);
+
   const box=$("#opps"); box.innerHTML="";
   SOLO.players.forEach((pl,pi)=>{
-    if(pi===0) return;
     const seatN=SOLO.order.indexOf(pi);
-    const d=el("div","opp"+(pl.lives<=0?" out":""));
+    const d=el("div","opp"+(pl.lives<=0?" out":"")+(pi===0?" me":""));
     if(G&&!G.done&&seatN>=0&&G.turn===seatN) d.classList.add("turn");
     if(G&&G.knockedBy===seatN) d.classList.add("knocked");
     if(G&&G.done&&G.winners&&G.winners.indexOf(seatN)>=0) d.classList.add("won");
-    const n=el("div","nm"); n.textContent=pl.name; d.appendChild(n);
+    const n=el("div","nm"); n.textContent=(pi===0?"You":pl.name); d.appendChild(n);
     d.appendChild(purseEl(pl.lives));
     if(G&&seatN>=0){
-      const cs=el("div","cards");
-      for(let j=0;j<3;j++) cs.appendChild(G.done ? faceEl(G.hands[seatN][j]) : backEl());
-      d.appendChild(cs);
+      if(pi!==0){
+        const cs=el("div","cards");
+        for(let j=0;j<3;j++) cs.appendChild(G.done ? faceEl(G.hands[seatN][j]) : backEl());
+        d.appendChild(cs);
+      }
       if(G.done){ const h=el("div","hn"); h.textContent=rankHand(G.hands[seatN]).name; d.appendChild(h); }
     }
     box.appendChild(d);
@@ -1057,11 +1208,28 @@ function drawSolo(){
   }
   layoutSolo();
 }
+function setCounter(round, goes, n){
+  const c=$("#counter"); if(!c) return;
+  c.innerHTML = round ? ("HAND <b>"+round+"</b> \u00b7 ROUND <b>"+lapOf(goes,n)+"</b>") : "";
+}
 function layoutSolo(){
   if(!document.body.classList.contains("handview")) return;
   const fanTop=innerHeight+SINKPX-CW*1.4;
-  $("#mypurse").style.top=Math.max(fanTop-30,innerHeight*0.62)+"px";
-  $("#potlbl").style.top=Math.max(fanTop-34,innerHeight*0.62)+"px";
+  // your own coins sit in the gap right above your hand, where they would be
+  // on the table in front of you
+  const purse=$("#mypurse");
+  const pTop=Math.round(fanTop-(purse.offsetHeight||22)-7);
+  purse.style.top=pTop+"px";
+  // stack the line of help and the buttons between the table and your coins,
+  // sliding the pair up together rather than letting them sit on each other
+  const hintEl=$("#hint"), acts=$("#actions");
+  const r=$("#tablerow").getBoundingClientRect();
+  const floor=Math.round(r.height ? r.bottom+6 : 0);
+  const ht=parseInt(hintEl.style.top||"0",10)||0;
+  const at=Math.round(ht+(hintEl.offsetHeight||0)+10);
+  const over=Math.max(0, at+(acts.offsetHeight||0)+6-pTop);
+  hintEl.style.top=Math.max(floor, ht-over)+"px";
+  acts.style.top=Math.max(floor+(hintEl.offsetHeight||0)+8, at-over)+"px";
   const t=parseInt($("#tablerow").style.top||"0",10)||Math.round(innerHeight*0.34);
   // never above the table, never off the bottom
   const want=t+TW*1.4+26;
@@ -1093,14 +1261,21 @@ function handLink(seat){
   return location.href.split("#")[0]+"#h="+packHand(seat);
 }
 function moveLink(d, mv){
-  const v=[d.r, d.s, mv.take==null?"x":mv.take, mv.drop==null?"x":mv.drop, mv.knock?1:0].join(".");
+  // "a" in the take slot means the whole lot changed; the next number is the
+  // one that went face down
+  const v=[d.r, d.s,
+           mv.all ? "a" : (mv.take==null?"x":mv.take),
+           mv.all ? mv.down : (mv.drop==null?"x":mv.drop),
+           mv.knock?1:0].join(".");
   return location.href.split("#")[0]+"#g="+v;
 }
 function applyMoveLink(v){
   const a=String(v).split(".");
   if(a.length<5) return {ok:false, why:"that go could not be read"};
   const round=+a[0], seat=+a[1];
-  const mv={ take:a[2]==="x"?null:+a[2], drop:a[3]==="x"?null:+a[3], knock:a[4]==="1" };
+  const mv = a[2]==="a"
+    ? { all:true, down:+a[3], knock:a[4]==="1" }
+    : { take:a[2]==="x"?null:+a[2], drop:a[3]==="x"?null:+a[3], knock:a[4]==="1" };
   if(!SOLO.G) return {ok:false, why:"there is no hand running on this device"};
   if(round!==SOLO.round) return {ok:false, why:"that go was for hand "+round+", this is hand "+SOLO.round};
   if(seat!==SOLO.G.turn) return {ok:false, why:"it is not "+(SOLO.players[SOLO.order[seat]]||{name:"their"}).name+"'s go"};
@@ -1150,7 +1325,7 @@ function awayBoot(d){
   AWAY.on=true; AWAY.d=d;
   SOLO.on=false;
   SOLO.coin=d.c; SOLO.pot=d.p;
-  P.net="open"; P.giving=null; P.knockWith=false;
+  P.net="open"; clearGo();
   handBoot({seat:d.s, name:d.n[d.s]||"You"});
   P.S={ t:"state", seat:d.s, names:d.n, knockRule:d.kr,
         you:d.y, table:d.t, faceUp:d.f, turn:d.tn, knockedBy:d.k, toGo:d.tg,
@@ -1158,7 +1333,8 @@ function awayBoot(d){
         can: (d.tn===d.s) ? {swap:true, knock:(d.k===null && (d.g||0)>=d.nn)} : {swap:false,knock:false} };
   drawHand();
   drawAwayFurniture();
-  if(d.tn===d.s) showRecap(d.rc, d.n, "away-"+d.r+"-"+((d.rc&&d.rc.length)||0));
+  if(d.tn===d.s) showRecap(d.rc, d.n, "away-"+d.r+"-"+((d.rc&&d.rc.length)||0),
+                           {r:d.r, g:d.g, n:d.nn});
 }
 function drawAwayFurniture(){
   const d=AWAY.d;
@@ -1167,17 +1343,19 @@ function drawAwayFurniture(){
   const mc=$("#myCoins"); mc.innerHTML="";
   const mine=d.lv[d.s];
   for(let i=0;i<3;i++) mc.appendChild(coinEl(i>=mine));
+  setCounter(d.r, d.g, d.nn);
   const box=$("#opps"); box.innerHTML="";
   d.n.forEach((nm,seat)=>{
-    if(seat===d.s) return;
-    const e=el("div","opp"+(d.lv[seat]<=0?" out":""));
+    const e=el("div","opp"+(d.lv[seat]<=0?" out":"")+(seat===d.s?" me":""));
     if(d.tn===seat) e.classList.add("turn");
     if(d.k===seat) e.classList.add("knocked");
     const t=el("div","nm"); t.textContent=nm; e.appendChild(t);
     e.appendChild(purseEl(d.lv[seat]));
-    const cs=el("div","cards");
-    for(let j=0;j<3;j++) cs.appendChild(backEl());
-    e.appendChild(cs);
+    if(seat!==d.s){
+      const cs=el("div","cards");
+      for(let j=0;j<3;j++) cs.appendChild(backEl());
+      e.appendChild(cs);
+    }
     box.appendChild(e);
   });
   layoutSolo();
