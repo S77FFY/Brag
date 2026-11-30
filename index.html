@@ -4,14 +4,14 @@
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   No copying, redistribution or rehosting without permission.
   Card graphics carried over from the Noms project.
-  HO·Ben Stiff @ Room46.uk·0.6.0·2026-11-28·c4a19e
+  HO·Ben Stiff @ Room46.uk·0.6.1·2026-11-28·c4a19e
 -->
-<html lang="en" data-build="HO·Ben Stiff @ Room46.uk·0.6.0·2026-11-28·c4a19e">
+<html lang="en" data-build="HO·Ben Stiff @ Room46.uk·0.6.1·2026-11-30·c4a19e">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="app-repo" content="Brag">
-<meta name="app-version" content="0.6.0">
+<meta name="app-version" content="0.6.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#05070f">
@@ -344,7 +344,7 @@ body.handview .stamp{display:none}
 
 <section id="hand" class="screen">
   <div class="topbar">
-    <div class="hcredit" id="hCredit">&copy; 2026 Ben Stiff @ Room46.uk &middot; v0.6.0</div>
+    <div class="hcredit" id="hCredit">&copy; 2026 Ben Stiff @ Room46.uk &middot; v0.6.1</div>
     <div class="counter" id="counter"></div>
     <div class="opps" id="opps"></div>
     <div class="whose" id="whose">waiting for the deal</div>
@@ -365,13 +365,13 @@ body.handview .stamp{display:none}
   <div class="actions" id="actions"></div>
 </section>
 
-<div class="stamp" id="stamp">v0.6.0</div>
+<div class="stamp" id="stamp">v0.6.1</div>
 <div class="gatecredit" id="gateCredit">&copy; 2026 Ben Stiff @ Room46.uk</div>
 
 <script>
 "use strict";
-const VERSION="0.6.0";
-const BUILD="HO·Ben Stiff @ Room46.uk·0.6.0·2026-11-28·c4a19e";
+const VERSION="0.6.1";
+const BUILD="HO·Ben Stiff @ Room46.uk·0.6.1·2026-11-28·c4a19e";
 const LOCK_HOST="";   // e.g. "s77ffy.github.io" — empty means no lock
 const HOME_URL ="";   // e.g. "https://s77ffy.github.io/Brag/"
 (function lock(){
@@ -664,6 +664,7 @@ function drawHand(){
       ? "Double tap one of yours \u2014 that is the one going face down in the middle"
       : "Flick any of them away and all three go down";
   else if(mine && P.giving!=null) hint.textContent="Tap the one you want in its place";
+  else if(mine && slots.some(o=>o.raised)) hint.textContent="Tap all three up to change the lot";
   else if(mine) hint.textContent = S.knockedBy!==null ? "Last go before the show" : "";
   else hint.textContent = S.knockedBy!=null ? (S.names[S.knockedBy]+" knocked") : "";
   positionHint();
@@ -677,12 +678,11 @@ function drawHand(){
   } else if(mine && S.can && S.can.swap){
     if(P.lot){
       const c=el("button"); c.id="noLot"; c.textContent="Never mind";
-      c.onclick=()=>{ P.lot=null; drawHand(); };
+      c.onclick=()=>{ P.lot=null; slots.forEach(o=>{o.raised=false;o.dx=0;o.dy=0;}); drawHand(); };
       act.appendChild(c);
     } else if(P.giving==null){
       const a=el("button"); a.id="doLot"; a.textContent="Change the lot";
-      a.onclick=()=>{ P.lot={down:null}; P.giving=null;
-                      slots.forEach(o=>{o.raised=false;o.dx=0;o.dy=0;}); drawHand(); };
+      a.onclick=()=>{ P.lot={down:null}; P.giving=null; drawHand(); };
       act.appendChild(a);
       if(S.can.knock && S.knockRule==="next"){
         const k=el("button","knock"); k.id="doKnock"; k.textContent="Knock \u2014 I'm happy";
@@ -745,7 +745,14 @@ function drawSlots(){
 function place(s,anim){
   const n=slots.length,a=baseAngle(s.idx,n);
   s.node.style.transition=anim?"":"none";
-  if(s.raised){
+  const upCount=slots.reduce((t,o)=>t+(o.raised?1:0),0);
+  if(s.raised && upCount>1){
+    // more than one standing up at a time: lift them where they lie, still
+    // fanned, so you can tell all three apart instead of landing them on
+    // top of one another
+    s.node.style.transformOrigin="50% 140%";
+    s.node.style.transform=`translate(${s.dx}px,${s.dy-Math.round(CW*0.16)}px) rotate(${a}deg)`;
+  }else if(s.raised){
     const centreY=innerHeight+SINKPX-(CW*1.4)/2;
     const up=centreY-innerHeight*0.60;
     s.node.style.transformOrigin="50% 50%";
@@ -754,7 +761,7 @@ function place(s,anim){
     s.node.style.transformOrigin="50% 140%";
     s.node.style.transform=`translate(${s.dx}px,${s.dy}px) rotate(${a}deg)`;
   }
-  s.node.style.zIndex=s.raised?50:10+s.idx;
+  s.node.style.zIndex=s.raised?(upCount>1?20+s.idx:50):10+s.idx;
 }
 function layout(){ slots.forEach(s=>place(s,true)); positionHint(); if(SOLO.on) layoutSolo(); }
 function giveCard(i){                      // flick one of yours away, ready to replace
@@ -842,6 +849,18 @@ function bindSlot(s,card){
     if(myGo && flick){ giveCard(s.idx); return; }
     if(moved<12){
       if(myGo && P.giving===s.idx){ giveCard(s.idx); return; }   // tap it back
+      if(myGo && P.giving==null){
+        // on your go a tap picks a card up rather than swapping the look over,
+        // so lifting all three of them is how you ask to change the lot
+        s.raised=!s.raised; s.dx=0;s.dy=0;
+        if(slots.length===3 && slots.every(o=>o.raised)){ P.lot={down:null}; drawHand(); return; }
+        // lifting a card is not a redraw, so the line under the table is ours to keep
+        const St=P.S;
+        $("#hint").textContent = slots.some(o=>o.raised)
+          ? "Tap all three up to change the lot"
+          : (St && St.knockedBy!==null ? "Last go before the show" : "");
+        positionHint(); layout(); return;
+      }
       const r=!s.raised; slots.forEach(o=>{o.raised=false;o.dx=0;o.dy=0;});
       s.raised=r; layout(); return;
     }
